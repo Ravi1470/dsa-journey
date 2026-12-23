@@ -1,3 +1,4 @@
+
 server:
   port: ${PORT:8080}
   forward-headers-strategy: framework
@@ -5,11 +6,13 @@ server:
 spring:
   application:
     name: dsa-journey-backend
+
   datasource:
     url: ${JDBC_DATABASE_URL:jdbc:mysql://${MYSQLHOST:${MYSQL_HOST:localhost}}:${MYSQLPORT:${MYSQL_PORT:3306}}/${MYSQLDATABASE:${MYSQL_DATABASE:${MYSQL_DB:dsa_journey}}}?useSSL=${MYSQL_USE_SSL:false}&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=${MYSQL_CREATE_DB:true}}
     username: ${MYSQLUSER:${MYSQL_USER:root}}
-    password: ${MYSQLPASSWORD:${MYSQL_PASSWORD:${MYSQL_ROOT_PASSWORD:root}}}
+    password: ${MYSQLPASSWORD:${MYSQL_PASSWORD:${MYSQL_ROOT_PASSWORD}}}
     driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -25,10 +28,12 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:DsaJourneySuperSecretJwtKeyForStriverA2ZTrackerProductionReady2026!}
-    expiration-ms: ${JWT_EXPIRATION_MS:604800000} # 7 days
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
   dataset:
-    seed-path: ${DATASET_SEED_PATH:../database/seed-data/striver_a2z_dataset.json}
+    seed-path: ${DATASET_SEED_PATH:/app/database/seed-data/striver_a2z_dataset.json}
     auto-seed: ${DATASET_AUTO_SEED:true}

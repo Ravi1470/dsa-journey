@@ -7,12 +7,10 @@ services:
       MYSQL_DATABASE: ${MYSQL_DB:-dsa_journey}
       MYSQL_USER: ${MYSQL_USER:-dsa_user}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dsa_password}
-    ports:
-      - "${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test: [ "CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent" ]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -20,8 +18,8 @@ services:
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     restart: unless-stopped
     depends_on:
       mysql:
@@ -35,14 +33,14 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dsa_password}
       MYSQL_USE_SSL: "false"
       MYSQL_CREATE_DB: "false"
-      JWT_SECRET: ${JWT_SECRET:-ChangeThisToAStrongRandomSecretKeyAtLeast32CharsLong!}
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-604800000}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:80,http://localhost:5173}
       DATASET_AUTO_SEED: ${DATASET_AUTO_SEED:-true}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health > /dev/null || exit 1"]
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health > /dev/null || exit 1" ]
       interval: 20s
       timeout: 5s
       retries: 5
