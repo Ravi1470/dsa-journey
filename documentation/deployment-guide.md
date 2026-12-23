@@ -39,8 +39,8 @@ Deploy `backend/` as a Docker web service using `backend/Dockerfile` (or Java 21
 
 Configure environment variables:
 - `PORT`: `8080` (or injected automatically by your platform)
-- `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DB`, `MYSQL_USER`, `MYSQL_PASSWORD`
-  - Or set `MYSQL_URL` directly (e.g. `jdbc:mysql://host:3306/dsa_journey?useSSL=true&serverTimezone=UTC`)
+- `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DB`, `MYSQL_USER`, `MYSQL_PASSWORD` (or Railway's native `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`)
+  - Or set `JDBC_DATABASE_URL` directly (e.g. `jdbc:mysql://host:3306/dsa_journey?useSSL=true&serverTimezone=UTC`)
 - `MYSQL_USE_SSL`: `true` (if required by your managed MySQL provider)
 - `MYSQL_CREATE_DB`: `false` (recommended for managed DBs without global `CREATE DATABASE` privileges)
 - `JWT_SECRET`: strong random 32+ character string
